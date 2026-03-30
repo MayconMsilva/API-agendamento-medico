@@ -1,6 +1,7 @@
 package com.project.agendamento_medico.entity;
 
 
+import com.project.agendamento_medico.enums.Role;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -17,8 +18,8 @@ public class Usuario {
 
     private String password;
 
-    private String role;
-
+    @Enumerated(EnumType.STRING)
+    private Role role;
 
 
 }

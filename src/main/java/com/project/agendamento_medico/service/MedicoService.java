@@ -2,6 +2,7 @@ package com.project.agendamento_medico.service;
 
 import com.project.agendamento_medico.entity.Medico;
 import com.project.agendamento_medico.entity.Paciente;
+import com.project.agendamento_medico.exception.ResourceNotFoundException;
 import com.project.agendamento_medico.repository.MedicoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -27,7 +28,7 @@ public class MedicoService {
 
     public Medico buscarPorId(Long id){
         return repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Médico Não Encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Médico Não Encontrado"));
     }
 
 

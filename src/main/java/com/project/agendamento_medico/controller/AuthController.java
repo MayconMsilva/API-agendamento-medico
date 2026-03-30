@@ -27,7 +27,7 @@ public class AuthController {
         return repository.save(usuario);
     }
 
-
+    @PostMapping("/login")
     public String login(@RequestBody Usuario usuario){
         Usuario user = repository.findByUsername(usuario.getUsername())
                 .orElseThrow();
